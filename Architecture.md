@@ -4,18 +4,17 @@
 
 [![문서 홈](https://raw.githubusercontent.com/wiki/BBD-AES/bbd-security-core/assets/home.svg)](https://github.com/BBD-AES/bbd-security-core/wiki/Home) ![아키텍처](https://raw.githubusercontent.com/wiki/BBD-AES/bbd-security-core/assets/architecture-selected.svg) [![핵심 구현](https://raw.githubusercontent.com/wiki/BBD-AES/bbd-security-core/assets/core.svg)](https://github.com/BBD-AES/bbd-security-core/wiki/Core-Implementation)
 
-![구성 요소별 처리 흐름](https://raw.githubusercontent.com/wiki/BBD-AES/bbd-security-core/assets/flow.svg)
+<br>
+
+업무 서비스에서 사용자 상태와 역할을 확인하는 공통 인가 모듈입니다.
 
 <br>
 
-## 구성 요소와 책임
+![경량 프레임워크의 세 가지 처리 경로](https://raw.githubusercontent.com/wiki/BBD-AES/bbd-security-core/assets/erp-flow.svg)
 
-| 구성 | 역할 |
-| --- | --- |
-| 업무 서비스 | API에 필요한 역할을 @RequireRole로 선언 |
-| 인가 Aspect | 인증된 사용자의 상태와 역할 검사 |
-| Redis | UserSnapshot 우선 조회 |
-| User Service 어댑터 | 캐시 미스나 조회 실패 시 원본 요청 |
+권한 확인은 Redis 조회에서 시작합니다. 캐시가 없으면 User Service를 통해 DB의 사용자 정보를 확인합니다.
+
+<br>
 
 ---
 
